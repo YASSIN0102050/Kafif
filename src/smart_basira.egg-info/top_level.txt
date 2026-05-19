@@ -1,0 +1,8 @@
+ai
+audio
+core
+edge
+memory
+static
+templates
+web

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Basira — المعلم الذكي (صوتي)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+header { background: #1e293b; padding: 1rem 2rem; border-bottom: 1px solid #334155; }
+header h1 { color: #38bdf8; font-size: 1.4rem; }
+header p { color: #94a3b8; font-size: 0.85rem; margin-top: 0.25rem; }
+#voice-toolbar {
+  background: #0f172a; border-bottom: 1px solid #334155; padding: 0.75rem 2rem;
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; max-width: 800px; margin: 0 auto;
+}
+#voice-toolbar label { font-size: 0.85rem; color: #94a3b8; display: flex; align-items: center; gap: 0.5rem; }
+#rate-slider { width: 140px; accent-color: #38bdf8; }
+#rate-value { min-width: 2.5rem; color: #38bdf8; font-weight: 600; }
+.voice-btn {
+  background: #334155; color: #e2e8f0; border: 1px solid #475569;
+  padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+}
+.voice-btn:hover { background: #475569; }
+.voice-btn.primary { background: #0284c7; border-color: #0369a1; }
+.voice-btn.primary[aria-pressed="true"] { background: #dc2626; }
+#voice-status {
+  flex: 1 1 100%; font-size: 0.85rem; color: #64748b; min-height: 1.25rem;
+}
+#voice-status[data-state="listening"] { color: #22c55e; }
+#voice-status[data-state="error"] { color: #ef4444; }
+#chat { max-width: 800px; margin: 0 auto; padding: 1rem; padding-bottom: 8rem; }
+.msg { margin: 1rem 0; padding: 1rem; border-radius: 12px; max-width: 85%; }
+.msg.user { background: #1e40af; margin-right: auto; }
+.msg.bot { background: #1e293b; border: 1px solid #334155; margin-left: auto; }
+.msg .role { font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.4rem; }
+.msg .text { line-height: 1.7; white-space: pre-wrap; }
+.cli-bar { margin-top: 0.5rem; }
+.cli-bar .label { font-size: 0.7rem; color: #64748b; }
+.cli-bar .bar { height: 4px; background: #334155; border-radius: 2px; margin-top: 2px; }
+.cli-bar .fill { height: 100%; border-radius: 2px; }
+#input-area {
+  position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b;
+  border-top: 1px solid #334155; padding: 1rem 2rem;
+}
+#input-inner { max-width: 800px; margin: 0 auto; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+#msg-input {
+  flex: 1; min-width: 200px; background: #0f172a; border: 1px solid #334155;
+  color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 8px; font-size: 1rem;
+}
+#send-btn { background: #0284c7; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; }
+#send-btn:disabled { background: #334155; cursor: not-allowed; }
+.typing { color: #64748b; font-style: italic; padding: 0.5rem; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); border: 0;
+}
+</style>
+</head>
+<body>
+<a href="#msg-input" class="sr-only">انتقل إلى حقل الإدخال</a>
+
+<header role="banner">
+  <h1>Smart Basira — المعلم الذكي</h1>
+  <p>وضع صوتي كامل للمكفوفين · اضغط مطولاً على المسافة للتحدث</p>
+</header>
+
+<nav id="voice-toolbar" aria-label="أدوات الصوت">
+  <button type="button" id="mic-btn" class="voice-btn primary" aria-pressed="false"
+    aria-label="تشغيل أو إيقاف الميكروفون">ميكروفون</button>
+  <button type="button" id="stop-voice-btn" class="voice-btn"
+    aria-label="إيقاف القراءة الصوتية">إيقاف الصوت</button>
+  <label for="rate-slider">
+    سرعة القراءة
+    <input type="range" id="rate-slider" aria-valuemin="0.5" aria-valuemax="3" aria-valuenow="1.4">
+    <span id="rate-value" aria-live="polite">1.4×</span>
+  </label>
+  <p id="voice-status" role="status" aria-live="assertive" data-state="idle">
+    جاهز. اضغط مطولاً على مفتاح المسافة للتحدث (أو زر الميكروفون).
+  </p>
+</nav>
+
+<main id="chat" role="main" aria-label="المحادثة">
+  <div class="msg bot">
+    <div class="role">Smart Basira</div>
+    <div class="text">مرحباً! اضغط مطولاً على المسافة للتحدث، أو زر الميكروفون. سأقرأ إجاباتي تلقائياً.</div>
+  </div>
+</main>
+
+<div id="input-area" role="form" aria-label="إرسال رسالة">
+  <div id="input-inner">
+    <textarea id="msg-input" rows="2" placeholder="اكتب سؤالك أو استخدم الميكروفون" aria-label="نص السؤال"></textarea>
+    <button type="button" id="send-btn">إرسال</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

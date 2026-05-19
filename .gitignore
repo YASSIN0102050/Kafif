@@ -1,0 +1,6 @@
+.env
+*.env
+ml_models/*.onnx
+ml_models/*.tflite
+__pycache__/
+.venv/

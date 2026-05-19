@@ -1,0 +1,4 @@
+[console_scripts]
+smart-basira = smart_basira_cli:main
+smart-basira-ui = smart_basira_ui:run_ui
+smart-basira-voice = voice_mode:main

@@ -1,0 +1,45 @@
+% Smart Basira — asymptotic complexity companion to in-code docstrings.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hmargin=1in,vmargin=1in]{geometry}
+\title{Asymptotic Complexity Report\\\large Smart Basira Critical Paths}
+\author{Smart Basira Engineering}
+\date{\today}
+\begin{document}
+\maketitle
+
+\section*{Purpose}
+This report summarizes worst-case asymptotic bounds for latency-critical and
+curriculum-scale operations. Symbols: $n$ keystrokes or audio samples,
+$m$ curriculum documents, $d$ feature or embedding dimension, $N$ AST nodes,
+$L$ sequence length for LSTM windows, $h$ hidden size, $T$ RF trees.
+
+\section{Execution core (\texttt{core/engine.py})}
+\begin{itemize}
+  \item \textbf{PriorityArbiter.enqueue / pop\_next:} $O(1)$ per operation with fixed priority lanes ($P{=}3$).
+  \item \textbf{NoiseReducedSpeechRecognizer.preprocess\_audio:} $O(n)$ time, $O(n)$ extra space for gated copy.
+  \item \textbf{BasiraEngine.submit\_realtime:} scheduler pump $O(k)$ ticks with $k$ bounded by pending tasks; dominant term is awaited I/O in the user coroutine.
+  \item \textbf{BasiraEngine.submit\_background\_ml:} $O(1)$ submission; worker time problem-dependent.
+\end{itemize}
+
+\section{Hybrid cognition (\texttt{ai/intelligence.py})}
+\begin{itemize}
+  \item \textbf{TypingDynamicsFeatureExtractor.transform\_one:} $O(n)$ over inter-key latencies.
+  \item \textbf{RandomForest fit (sklearn):} implementation-dependent; standard bagging analysis often reported as approximately $O(T \cdot m \log m)$ for $m$ training points with balanced trees.
+  \item \textbf{LSTM training (optional torch):} $O(E \cdot m \cdot L \cdot h^2)$ across $E$ epochs in typical tensor-contraction models.
+  \item \textbf{CognitiveLoadQuantifier.compute:} $O(n)$ for mean latency plus $O(1)$ closed form.
+\end{itemize}
+
+\section{Semantic sonification (\texttt{audio/sonifier.py})}
+\begin{itemize}
+  \item \textbf{ast.parse / walk:} $O(|s|)$ and $O(N)$ respectively for source length $|s|$ and node count $N$.
+  \item \textbf{synthesize\_stereo\_chunk:} $O(S)$ samples where $S = f_s \sum \mathrm{duration}$.
+\end{itemize}
+
+\section{Edge retrieval (\texttt{edge/optimizer.py})}
+\begin{itemize}
+  \item \textbf{CurriculumVectorStore.embed\_text:} $O(|t| + d)$ for truncated text $|t|\le 2000$.
+  \item \textbf{IndexFlatIP.add / search:} $O(md)$ construction memory; exact search $O(md)$ per query for $m$ vectors (FAISS flat inner-product).
+\end{itemize}
+
+\end{document}

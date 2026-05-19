@@ -1,0 +1,25 @@
+# Smart Basira — core runtime (ISEF-grade stack)
+numpy>=1.24
+scipy>=1.11
+scikit-learn>=1.3
+speechrecognition>=3.10
+sounddevice>=0.4.6
+faiss-cpu>=1.7.4
+# Offline TTS (voice-to-voice mode)
+pyttsx3>=2.90
+edge-tts>=6.1.9
+# Web interface
+flask>=3.0
+# Gemini API client
+google-genai>=0.6.0
+python-dotenv>=1.0.1
+# Optional: hybrid LSTM branch (install for full intelligence module)
+# torch>=2.0
+# Optional edge export paths (install on build machine)
+# openvino-dev>=2024.0
+# tensorflow>=2.14
+
+# Voice mode (optional — install what you need)
+# faster-whisper>=1.0.0          # Best offline STT (recommended)
+# soundfile>=0.12.1              # Audio file I/O for Whisper
+# pyaudio>=0.2.14                # Microphone for SpeechRecognition (Windows: pipwin install pyaudio)

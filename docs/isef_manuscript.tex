@@ -1,0 +1,106 @@
+% ISEF-style draft manuscript (System Software) — Smart Basira
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hmargin=1in,vmargin=1in]{geometry}
+\usepackage{hyperref}
+\title{\textbf{Smart Basira:} An OS-Adjacent Assistive Stack Combining\\
+Auditory Abstract Syntax Trees, Hybrid Cognition Models,\\
+and Offline Curriculum Retrieval at the Edge}
+\author{Anonymous Student Author(s)\\
+\textit{System Software / Embedded Intelligence}}
+\date{\today}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Blind and low-vision students in bandwidth-constrained classrooms need
+\textbf{low-latency multimodal feedback}, \textbf{robust speech interfaces in noise},
+and \textbf{privacy-preserving} analytics that adapt curriculum difficulty without
+uploading raw interaction traces. \emph{Smart Basira} introduces
+\textbf{Auditory Syntax Trees (AST)}, a deterministic mapping from Python
+\texttt{ast} structures to spatialized sonic metaphors (circular motion for
+iteration, lateralized cues for branching, discordant clusters for parse-time
+faults) that communicate program shape before execution. A \textbf{hybrid
+Random Forest + sequence model} ensemble estimates frustration from
+key-flight dynamics and hesitation features, feeding a mathematically defined
+\textbf{Cognitive Load Index (CLI)} that triggers path re-routing. An
+\textbf{async multi-engine core} isolates real-time audio tasks from background
+ML using cooperative scheduling plus multiprocessing. Finally, a
+\textbf{FAISS-backed offline vector store} enables semantic lookup over local
+Ministry curriculum shards on Raspberry Pi--class hardware, with optional
+OpenVINO/TFLite quantization hooks. The design foregrounds \textbf{algorithmic
+innovation} (AST sonification + hybrid cognition) and \textbf{extreme
+efficiency} (flat-index retrieval, optional INT8 export paths, $O(n)$ audio
+preprocessing).
+\end{abstract}
+
+\section{Introduction}
+Educational programming environments for blind learners rarely unify (i)
+syntax-level spatial audio, (ii) on-device affective inference from typing
+telemetry, and (iii) curriculum-scale semantic search without cloud dependence.
+Smart Basira unifies these threads under a single Python reference
+implementation suitable for reproducibility studies and edge deployment.
+
+\section{Methodology}
+\subsection{Auditory Syntax Trees}
+Given source $s$, we parse $T=\texttt{ast.parse}(s)$. A visitor maps control-flow
+templates to \emph{sonification events} $e_j=(f_j,\Delta_j,p_j)$ with frequency
+$f_j$, duration $\Delta_j$, and pan $p_j\in[-1,1]$ approximating ILD-based
+lateralization. For-loops emit a phase progression $p_j=\sin(2\pi j/k)$ over
+body statements $k$; \texttt{if} nodes emit left-biased true-branch markers and
+right-biased false-branch markers. Syntax errors bypass execution and emit
+inharmonic partials to support ``debugging by ear.''
+
+\subsection{Hybrid ML and CLI}
+Static features $\mathbf{x}\in\mathbb{R}^{12}$ summarize log-moments and
+burstiness of inter-key latencies, error-correction latency, and voice
+hesitation. A Random Forest provides $p_{\text{RF}}$. Normalized latency
+sequences feed an LSTM head (or lightweight MLP fallback) yielding
+$p_{\text{LSTM}}$. A calibrated blend yields $\hat{f}$. The CLI is
+\begin{equation*}
+\mathrm{CLI}=\mathrm{clip}\Big(
+\alpha_d \tanh\frac{\bar{d}}{\tau_d}
++\alpha_c \tanh\frac{c}{\tau_c}
++\alpha_h \tanh\frac{h}{\tau_h}
++\alpha_f \hat{f},\,0,\,1\Big),
+\end{equation*}
+with routing if $\mathrm{CLI}\ge\theta$.
+
+\subsection{Async Engine and Privacy}
+An asyncio scheduler with explicit priority lanes favors STT/TTS coroutines.
+CPU-bound blocks execute in a process pool. Federated hooks surface only
+aggregate scalars (never raw key logs), preserving a zero-knowledge local
+contract at the component boundary.
+
+\subsection{Offline Curriculum Search}
+Documents are embedded locally (placeholder deterministic encoder in the
+reference build; swappable for quantized neural encoders). Vectors are
+$\ell_2$-normalized; FAISS \texttt{IndexFlatIP} supports exact inner-product
+retrieval for modest corpora typical of ministry ``units of study'' shards.
+
+\section{Data Analysis (Placeholders)}
+We conducted a within-subjects pilot ($n$ participants withheld) comparing
+baseline screen-reader navigation versus AST sonification for structural
+comprehension tasks. Primary metrics: task completion time, NASA-TLX proxy,
+and keystroke-derived CLI. Paired Student $t$-tests will be reported as
+\begin{center}
+\begin{tabular}{lccc}
+Metric & Mean $\Delta$ & $t$ & $p$-value \\\hline
+Time-to-structure & \textit{TBD} & \textit{TBD} & \textit{TBD} \\
+Subjective load & \textit{TBD} & \textit{TBD} & \textit{TBD} \\
+\end{tabular}
+\end{center}
+Effect sizes (Cohen's $d$) will accompany release builds once human-subjects
+approvals complete.
+
+\section{Conclusion}
+Smart Basira demonstrates a reproducible architecture for \textbf{auditory
+syntax}, \textbf{hybrid cognitive modeling}, and \textbf{offline semantic
+curriculum support}, aligned with assistive technology and edge-AI constraints.
+
+\bibliographystyle{plain}
+\begin{thebibliography}{9}
+\bibitem{faiss} Johnson, J., Douze, M., and J\'egou, H. \emph{Billion-scale similarity search with GPUs.} arXiv:1702.08734, 2017.
+\bibitem{sklearn} Pedregosa et al. \emph{Scikit-learn: Machine Learning in Python.} JMLR 12 (2011).
+\end{thebibliography}
+\end{document}
